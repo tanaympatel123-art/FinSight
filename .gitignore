@@ -1,0 +1,46 @@
+# ==============================================================================
+# FinSight — Git Ignore Configuration
+# ==============================================================================
+
+# Environment Variables & Local Secrets (Never commit .env files)
+.env
+.env.local
+.env.*.local
+*.local
+config/database.local.php
+
+# Operating System Junk Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Logs & Temporary Files
+*.log
+*.tmp
+*.bak
+*.cache
+test_*.php
+audit_*.py
+
+# IDE & Editor Specific Folders
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.nbproject/
+
+# Local Server & Build Artifacts
+error_log
+access_log
+cgi-bin/
+New folder/

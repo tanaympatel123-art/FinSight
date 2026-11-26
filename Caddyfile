@@ -1,0 +1,19 @@
+{
+    # Global options
+    frankenphp
+    order php_server before file_server
+}
+
+:{$PORT:80} {
+    # Set web application root
+    root * /app
+
+    # Enable modern compression algorithms
+    encode zstd gzip
+
+    # Execute PHP files with FrankenPHP engine
+    php_server
+
+    # Serve static assets (CSS, JS, images)
+    file_server
+}
