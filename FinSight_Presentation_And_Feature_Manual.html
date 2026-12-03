@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FinSight — Complete Feature Manual & Presentation Guide</title>
+<style>
+  @page {
+    size: A4;
+    margin: 16mm 14mm 16mm 14mm;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1e293b;
+    background: #ffffff;
+    line-height: 1.52;
+    font-size: 9.5pt;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Cover Page */
+  .cover {
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 88vh;
+    text-align: center;
+    padding: 30px 20px;
+  }
+  .cover-tag {
+    background: #0f172a;
+    color: #38bdf8;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .cover h1 {
+    font-size: 30pt;
+    font-weight: 800;
+    color: #0f172a;
+    border: none;
+    margin: 0 0 10px 0;
+    padding: 0;
+  }
+  .cover-sub {
+    font-size: 12.5pt;
+    color: #475569;
+    max-width: 580px;
+    margin: 0 auto 28px auto;
+  }
+  .cover-bar {
+    width: 90px;
+    height: 4px;
+    background: linear-gradient(90deg, #10b981, #3b82f6);
+    border-radius: 2px;
+    margin-bottom: 30px;
+  }
+  .cover-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px 26px;
+    max-width: 520px;
+    width: 100%;
+    text-align: left;
+  }
+  .cover-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px dashed #e2e8f0;
+    font-size: 9pt;
+  }
+  .cover-row:last-child { border-bottom: none; }
+  .cover-lbl { color: #64748b; font-weight: 600; }
+  .cover-val { color: #0f172a; font-weight: 700; }
+
+  .page-break { page-break-before: always; }
+
+  h1.sec-title {
+    font-size: 16pt;
+    font-weight: 800;
+    color: #0f172a;
+    border-bottom: 2.5px solid #0f172a;
+    padding-bottom: 5px;
+    margin: 22px 0 14px 0;
+    page-break-after: avoid;
+  }
+
+  h2 {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #0f172a;
+    border-left: 4px solid #3b82f6;
+    padding-left: 10px;
+    margin: 18px 0 8px 0;
+    page-break-after: avoid;
+  }
+
+  h3 {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 12px 0 5px 0;
+    page-break-after: avoid;
+  }
+
+  p { margin: 0 0 8px 0; color: #334155; }
+  ul, ol { margin: 0 0 10px 0; padding-left: 18px; color: #334155; }
+  li { margin-bottom: 3px; }
+
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.2pt;
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 1px 5px;
+    border-radius: 3px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .module-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-bottom: 14px;
+    background: #ffffff;
+    page-break-inside: avoid;
+  }
+  .module-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+  }
+  .module-name {
+    font-size: 11pt;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .module-file {
+    font-family: Consolas, monospace;
+    font-size: 8pt;
+    background: #0f172a;
+    color: #38bdf8;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .can-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-left: 4px solid #10b981;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 8.6pt;
+  }
+  .cannot-box {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #ef4444;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 8.6pt;
+  }
+  .box-title-can { color: #065f46; font-weight: 700; margin-bottom: 4px; }
+  .box-title-cannot { color: #991b1b; font-weight: 700; margin-bottom: 4px; }
+
+  .callout {
+    background: #eff6ff;
+    border-left: 4px solid #3b82f6;
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    margin: 10px 0 14px 0;
+    font-size: 9pt;
+    page-break-inside: avoid;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 16px 0;
+    font-size: 8.5pt;
+    page-break-inside: auto;
+  }
+  tr { page-break-inside: avoid; }
+  th {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 7px 9px;
+    text-align: left;
+    border: 1px solid #1e293b;
+  }
+  td {
+    padding: 6px 9px;
+    border: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: #f8fafc; }
+
+  .diagram {
+    background: #0f172a;
+    color: #38bdf8;
+    font-family: Consolas, monospace;
+    font-size: 7.8pt;
+    padding: 12px;
+    border-radius: 8px;
+    white-space: pre;
+    line-height: 1.38;
+    margin: 10px 0 14px 0;
+    page-break-inside: avoid;
+  }
+
+  .qa-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 9px 12px;
+    margin-bottom: 9px;
+    page-break-inside: avoid;
+  }
+  .qa-q { font-weight: 700; color: #0f172a; margin-bottom: 3px; }
+  .qa-a { color: #334155; font-size: 8.8pt; }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover">
+  <div class="cover-tag">Complete Project Manual &amp; Presentation Guide</div>
+  <h1>FinSight</h1>
+  <div class="cover-sub">
+    Every Page, Every Function, What Happens Inside, What Can &amp; Cannot Be Done, and Easy-to-Explain Programming Architecture
+  </div>
+  <div class="cover-bar"></div>
+
+  <div class="cover-box">
+    <div class="cover-row"><span class="cover-lbl">Application</span><span class="cover-val">FinSight — Intelligent Personal Finance Planner</span></div>
+    <div class="cover-row"><span class="cover-lbl">Backend Language</span><span class="cover-val">PHP 8.2+ (Local XAMPP) / PHP 8.5 (Vercel Serverless)</span></div>
+    <div class="cover-row"><span class="cover-lbl">Database</span><span class="cover-val">MySQL 8.0+ (Local) / TiDB Cloud Serverless (Live)</span></div>
+    <div class="cover-row"><span class="cover-lbl">Frontend</span><span class="cover-val">HTML5, Responsive Dark CSS3, Vanilla JS, Chart.js v4</span></div>
+    <div class="cover-row"><span class="cover-lbl">Total Modules Covered</span><span class="cover-val">All 21 PHP Modules + 7 Database Tables</span></div>
+    <div class="cover-row"><span class="cover-lbl">Purpose of This PDF</span><span class="cover-val">Complete Study, Demo &amp; Oral Presentation Reference</span></div>
+  </div>
+</div>
+
+<!-- SECTION 1: PRESENTER CHEAT SHEET -->
+<h1 class="sec-title">1. How to Present FinSight (2-Minute Pitch &amp; Demo Flow)</h1>
+
+<div class="callout">
+  <strong>One-Sentence Elevator Pitch:</strong><br>
+  "FinSight is a full-stack personal finance web app built with PHP, MySQL/TiDB Cloud, and Chart.js that goes beyond passive expense tracking by adding <strong>Behavioral Finance Guardrails</strong>—like Daily Spend Limits, a Password-Protected Expense Freeze, and an Impulse-Buy Cooling-Off Queue—to stop overspending before it happens."
+</div>
+
+<h2>Recommended Live Demo Order (5 Steps)</h2>
+<ol>
+  <li><strong>Start at Login / Register (<code>login.php</code> / <code>register.php</code>):</strong> Show account creation, currency selection (<code>$</code>, <code>₹</code>, <code>€</code>, <code>£</code>), and secure sign-in.</li>
+  <li><strong>Executive Dashboard (<code>dashboard.php</code>):</strong> Point out Total Income, Total Expenses, Net Balance, the <strong>FinSight Health Score (0–100)</strong>, <strong>Safe-to-Spend Today</strong>, and the <strong>Chart.js Expense Pie Chart</strong>.</li>
+  <li><strong>Core Finance (<code>transactions.php</code> &rarr; <code>budgets.php</code> &rarr; <code>savings.php</code>):</strong> Add an income &amp; expense, show a budget bar turning Green/Amber/Red, and show a Vault-Locked savings goal.</li>
+  <li><strong>Behavioral Guardrails (<code>guardrails.php</code>):</strong> Highlight what makes FinSight unique—set a Daily Spend Limit, test the <strong>1-Minute Demo Cooling-Off Timer</strong> (Buy &amp; Log vs Resist &amp; Save), and show Savings Discipline Mode.</li>
+  <li><strong>Planning &amp; Exports (<code>simulator.php</code>, <code>analytics.php</code>, <code>reports.php</code>, <code>profile.php</code>):</strong> Move the What-If slider (zero DB changes), export a CSV (explain formula injection defense), and switch currency in Profile.</li>
+</ol>
+
+<!-- SECTION 2: AUTHENTICATION & ENTRY -->
+<div class="page-break"></div>
+<h1 class="sec-title">2. Entry, Authentication &amp; Session Management</h1>
+
+<div class="module-card">
+  <div class="module-head">
+    <span class="module-name">1. Root Entry Router &amp; Public Landing Page</span>
+    <span class="module-file">index.php | landing.php | api/index.php</span>
+  </div>
+  <p><strong>What it is:</strong> The front door of the application when someone visits the root URL (<code>/</code>).</p>
+  <p><strong>What happens inside:</strong> <code>index.php</code> starts the database-backed session and checks <code>$_SESSION['user_id']</code>. If the user is already logged in, it immediately redirects to <code>dashboard.php</code>; otherwise, it redirects to <code>login.php</code>. On Vercel, <code>api/index.php</code> acts as the serverless router: it intercepts URLs, changes directory to the project root, checks an explicit whitelist of allowed PHP files (blocking directory traversal), and executes the requested page. <code>landing.php</code> is a standalone promotional overview page.</p>
+  <div class="grid-2">
+    <div class="can-box"><div class="box-title-can">&#10004; What CAN Be Done</div><ul><li>Visit <code>/</code> and automatically go to Login or Dashboard.</li><li>Visit <code>landing.php</code> to see a feature overview.</li></ul></div>
+    <div class="cannot-box"><div class="box-title-cannot">&#10008; What CANNOT Be Done</div><ul><li>Cannot access internal files (like <code>db.php</code> or <code>auth.php</code>) via <code>api/index.php</code>—blocked by the script whitelist (returns 404).</li></ul></div>
+  </div>
+</div>
+
+<div class="module-card">
+  <div class="module-head">
+    <span class="module-name">2. User Registration</span>
+    <span class="module-file">register.php</span>
+  </div>
+  <p><strong>What you enter:</strong> Full Name, Email Address, Preferred Currency (<code>$</code>, <code>₹</code>, <code>€</code>, <code>£</code>, <code>¥</code>, <code>C$</code>, <code>A$</code>), Password, and Confirm Password.</p>
+  <p><strong>What happens inside:</strong>
+    1) Verifies the hidden CSRF token. 2) Trims inputs and checks that email format is valid (<code>FILTER_VALIDATE_EMAIL</code>), password is at least 6 characters, and both passwords match. 3) Queries <code>users</code> to check if the email already exists. 4) Hashes the password using BCRYPT (<code>password_hash($password, PASSWORD_DEFAULT)</code>). 5) Inserts the user row into <code>users</code> and redirects to <code>login.php?registered=1</code>.</p>
+  <div class="grid-2">
+    <div class="can-box"><div class="box-title-can">&#10004; What CAN Be Done</div><ul><li>Create a new account with a unique email and chosen currency.</li><li>Automatically redirect to Dashboard if already logged in.</li></ul></div>
+    <div class="cannot-box"><div class="box-title-cannot">&#10008; What CANNOT Be Done</div><ul><li>Cannot register with an already-used email.</li><li>Cannot use a password shorter than 6 characters or mismatched passwords.</li><li>Plain-text passwords are NEVER stored in the database.</li></ul></div>
+  </div>
+</div>
+
+<div class="module-card">
+  <div class="module-head">
+    <span class="module-name">3. User Login &amp; Logout</span>
+    <span class="module-file">login.php | logout.php</span>
+  </div>
+  <p><strong>What you enter on Login:</strong> Email Address and Password.</p>
+  <p><strong>What happens inside <code>login.php</code>:</strong> Validates CSRF token, fetches the user record by email, and checks the password with <code>password_verify()</code>. On success, it calls <code>session_regenerate_id(true)</code> (preventing session fixation attacks), stores <code>user_id</code>, <code>user_name</code>, and <code>currency_symbol</code> in <code>$_SESSION</code>, and redirects to <code>dashboard.php</code>.</p>
+  <p><strong>What happens inside <code>logout.php</code>:</strong> Clears all session variables (<code>session_unset()</code>), expires the browser session cookie, destroys the session in MySQL (<code>session_destroy()</code>), and redirects to <code>login.php?logged_out=1</code>.</p>
+  <div class="grid-2">
+    <div class="can-box"><div class="box-title-can">&#10004; What CAN Be Done</div><ul><li>Sign in securely and persist login across Vercel serverless containers.</li><li>Sign out cleanly, erasing session data from both cookie and database.</li></ul></div>
+    <div class="cannot-box"><div class="box-title-cannot">&#10008; What CANNOT Be Done</div><ul><li>Cannot tell whether an email exists on failed login (shows generic "Invalid email address or password").</li><li>Cannot reuse an old session ID after login.</li></ul></div>
+  </div>
+</div>
+
+<div class="module-card">
+  <div class="module-head">
+    <span class="module-name">4. Auth Middleware &amp; Database Session Handler</span>
+    <span class="module-file">auth.php | session_handler.php</span>
+  </div>
+  <p><strong>What they do:</strong> <code>auth.php</code> is included at Line 1 of every private page. If <code>$_SESSION['user_id']</code> is missing, it immediately redirects to <code>login.php</code> and calls <code>exit()</code>. <code>session_handler.php</code> implements PHP's <code>SessionHandlerInterface</code> (<code>open</code>, <code>close</code>, <code>read</code>, <code>write</code>, <code>destroy</code>, <code>gc</code>) to save PHP sessions inside the <code>user_sessions</code> MySQL/TiDB table instead of local disk files—essential because Vercel containers are stateless.</p>
+  <div class="grid-2">
+    <div class="can-box"><div class="box-title-can">&#10004; What CAN Be Done</div><ul><li>Keep users logged in across page loads and cloud restarts.</li><li>Automatically fall back if DB isn't initialized yet.</li></ul></div>
+    <div class="cannot-box"><div class="box-title-cannot">&#10008; What CANNOT Be Done</div><ul><li>Unauthenticated guests cannot view or call any protected page (dashboard, transactions, CSV export, etc.).</li></ul></div>
+  </div>
+</div>
+
+<!-- SECTION 3: CORE FINANCIAL MODULES -->
+<div class="page-break"></div>
+<h1 class="sec-title">3. Core Financial Modules (Dashboard, Ledger, Budgets, Savings)</h1>
+
+<div class="module-card">
+  <div class="module-head">
+    <span class="module-name">5. Executive Dashboard</span>
+    <span class="module-file">dashboard.php</span>
+  </div>
+  <p><strong>What you see on screen:</strong>
+    1) <strong>Active Discipline Banner</strong> (if Expense Freeze is active).
+    2) <strong>FinSight Health Score (0–100)</strong> + <strong>Under-Limit Streak</strong> (days).
+    3) <strong>Safe-to-Spend Today</strong> card (if Daily Spend Limit is set).
+    4) <strong>3 Summary Metric Cards:</strong> Total Income, Total Expenses, Net Balance.
+    5) <strong>Expense Distribution Pie Chart</strong> (rendered with Chart.js).
+    6) <strong>Recent Transactions</strong> (last 5) &amp; <strong>Savings Goals Snapshot</strong>.</p>
+  <p><strong>How the Health Score (0–100) is calculated:</strong>
+    <code>Score = Savings Rate (max 40 pts) + Budget Compliance (max 30 pts) + 7-Day Daily Limit Compliance (max 30 pts)</code>.
+    For a brand-new user with 0 transactions, it safely defaults without division-by-zero errors.</p>
+  <div class="grid-2">
+    <div class="can-box"><div class="box-title-can">&#10004; What CAN Be Done</div><ul><li>View real-time financial health, category breakdown, and daily remaining allowance at a glance.</li><li>Click quick links to add transactions or open Guardrails.</li></ul></div>
+    <div class="cannot-box"><div class="box-title-cannot">&#10008; What CANNOT Be Done</div><ul><li>Cannot directly edit or delete transactions from the dashboard (read-only summary view; edits happen on dedicated pages).</li><li>Cannot see any other user's totals.</li></ul></div>
+  </div>
+</div>
+
+<div class="module-card">
+  <div class="module-head">
+    <span class="module-name">6. Transactions Ledger</span>
+    <span class="module-file">transactions.php</span>
+  </div>
+  <p><strong>What you enter:</strong> Amount, Type (Income or Expense), Category (pulls 13 system categories where <code>user_id IS NULL</code> plus user's custom categories), Date, Description, and optional <em>Emergency Override</em> checkbox.</p>
+  <p><strong>What happens inside:</strong>
+    1) Auto-seeds the 13 default categories if the table is empty.
+    2) Validates CSRF token, positive amount (<code>&gt; 0</code>), valid date, and confirms the chosen category belongs to the system or the user.
+    3) <strong>Runs Behavioral Guardrail Checks</strong> before saving an expense:
+       &bull; <em>Check A (Savings Discipline Mode):</em> If linked to an <code>in_progress</code> goal, blocks the expense completely.
+       &bull; <em>Check B (Daily Spend Limit):</em> Sums today's expenses + new amount. If over limit in <strong>Strict Mode</strong>, blocks unless Emergency Override is checked; in <strong>Soft Mode</strong>, saves and shows a warning banner.
+    4) Displays full history ordered by <code>transaction_date DESC</code> with a Delete button per row.</p>
+  <div class="grid-2">
+    <div class="can-box"><div class="box-title-can">&#10004; What CAN Be Done</div><ul><li>Record income and expenses with descriptions.</li><li>Use Emergency Override to bypass Strict Daily Limit in real emergencies.</li><li>Delete your own transactions.</li></ul></div>
+    <div class="cannot-box"><div class="box-title-cannot">&#10008; What CANNOT Be Done</div><ul><li>Cannot enter 0 or negative amounts.</li><li>Cannot log expenses while Savings Discipline Freeze is active.</li><li>Cannot delete another user's transaction ID (IDOR blocked via <code>WHERE id = :id AND user_id = :user_id</code>).</li></ul></div>
+  </div>
+</div>
+
+<div class="module-card">
+  <div class="module-head">
+    <span class="module-name">7. Monthly Category Budgets</span>
+    <span class="module-file">budgets.php</span>
+  </div>
+  <p><strong>What you enter:</strong> Expense Category, Monthly Limit amount, and Month (<code>YYYY-MM</code>). Also includes a Month filter at the top.</p>
+  <p><strong>What happens inside:</strong> Uses MySQL <code>INSERT ... ON DUPLICATE KEY UPDATE</code> on the unique key <code>(user_id, category_id, month_year)</code> so setting a limit for an already-budgeted category updates it cleanly instead of creating duplicates. Joins against <code>transactions</code> to compute actual spent vs. limit and color-codes progress bars: <strong>Green (&lt;80% On Track)</strong>, <strong>Amber (80–99% Warning)</strong>, <strong>Red (&ge;100% Exceeded)</strong>.</p>
+  <div class="grid-2">
+    <div class="can-box"><div class="box-title-can">&#10004; What CAN Be Done</div><ul><li>Create or update monthly spending limits per expense category.</li><li>Switch months to inspect past or future budgets.</li><li>Delete a budget target without losing transaction history.</li></ul></div>
+    <div class="cannot-box"><div class="box-title-cannot">&#10008; What CANNOT Be Done</div><ul><li>Cannot set a budget on an <em>Income</em> category (restricted to <code>type = 'expense'</code>).</li><li>Cannot set a negative or zero limit.</li></ul></div>
+  </div>
+</div>
+
+<div class="module-card">
+  <div class="module-head">
+    <span class="module-name">8. Savings Goals &amp; Vault Lock</span>
+    <span class="module-file">savings.php</span>
+  </div>
+  <p><strong>What you enter:</strong> Goal Title, Target Amount, Optional Initial Deposit, Optional Target Date, and Optional <strong>Vault Lock</strong> checkbox. Each goal row also has a quick <strong>Deposit (Add Funds)</strong> form.</p>
+  <p><strong>What happens inside:</strong> Tracks <code>current_amount / target_amount</code> percentage. When you click <strong>Deposit</strong>, it adds the deposit to <code>current_amount</code>; if <code>current_amount &ge; target_amount</code>, it automatically flips <code>status</code> to <code>achieved</code> (and clears Discipline Mode if linked to that goal). Users can also lock an existing goal into the Vault.</p>
+  <div class="grid-2">
+    <div class="can-box"><div class="box-title-can">&#10004; What CAN Be Done</div><ul><li>Create milestone goals with deadlines and Vault Lock.</li><li>Add incremental funds anytime until achieved.</li><li>Delete unlocked goals or already-achieved goals.</li></ul></div>
+    <div class="cannot-box"><div class="box-title-cannot">&#10008; What CANNOT Be Done</div><ul><li>Cannot delete an <code>in_progress</code> goal that has <strong>Vault Lock</strong> (<code>is_locked = 1</code>) active—both the UI button and PHP backend block deletion.</li><li>Cannot deposit 0 or negative funds.</li></ul></div>
+  </div>
+</div>
+
+<!-- SECTION 4: BEHAVIORAL GUARDRAILS -->
+<div class="page-break"></div>
+<h1 class="sec-title">4. Behavioral Finance &amp; Smart Guardrails (<code>guardrails.php</code>)</h1>
+
+<p>This module is FinSight's standout innovation—turning passive accounting into active spending protection.</p>
+
+<div class="module-card">
+  <div class="module-head">
+    <span class="module-name">9A. Daily Spend Limit Controls</span>
+    <span class="module-file">guardrails.php (Card 1)</span>
+  </div>
+  <p><strong>What you enter:</strong> Daily Spend Limit amount and a checkbox for <strong>Strict Block Mode</strong> (or click Disable Limit).</p>
+  <p><strong>What happens inside:</strong> Updates <code>daily_spend_limit</code> and <code>strict_daily_lock</code> on the <code>users</code> table. Displays today's spent total vs. remaining daily allowance. Enforced automatically inside <code>transactions.php</code> whenever you log an expense for today.</p>
+  <div class="grid-2">
+    <div class="can-box"><div class="box-title-can">&#10004; What CAN Be Done</div><ul><li>Choose Soft Warning (logs + warns) or Strict Block (blocks unless Emergency Override checked).</li><li>Disable or adjust limit anytime.</li></ul></div>
+    <div class="cannot-box"><div class="box-title-cannot">&#10008; What CANNOT Be Done</div><ul><li>Cannot set a limit &le; 0.</li><li>Does not block <em>Income</em> entries—only expenses.</li></ul></div>
+  </div>
+</div>
+
+<div class="module-card">
+  <div class="module-head">
+    <span class="module-name">9B. Savings Discipline Mode (Expense Freeze)</span>
+    <span class="module-file">guardrails.php (Card 2)</span>
+  </div>
+  <p><strong>What you do:</strong> Select an <code>in_progress</code> savings goal and click <strong>Activate Expense Freeze</strong>.</p>
+  <p><strong>What happens inside:</strong> Links <code>users.discipline_goal_id</code> to that goal. While active, <code>transactions.php</code> rejects all new expense submissions. It automatically unlocks the moment the goal hits 100% (<code>achieved</code>).</p>
+  <div class="grid-2">
+    <div class="can-box"><div class="box-title-can">&#10004; What CAN Be Done</div><ul><li>Freeze all discretionary spending until a savings milestone is reached.</li><li>Unlock early by entering your current account password (verified via <code>password_verify()</code>).</li></ul></div>
+    <div class="cannot-box"><div class="box-title-cannot">&#10008; What CANNOT Be Done</div><ul><li>Cannot turn off Discipline Mode early with a single click—<strong>requires your account password</strong>.</li><li>Cannot freeze onto an already-achieved goal or another user's goal.</li></ul></div>
+  </div>
+</div>
+
+<div class="module-card">
+  <div class="module-head">
+    <span class="module-name">9C. Impulse-Buy Cooling-Off Queue</span>
+    <span class="module-file">guardrails.php (Card 3)</span>
+  </div>
+  <p><strong>What you enter:</strong> Item Name, Price/Amount, Expense Category, and Cooling Period (<strong>1 Minute Demo</strong>, <strong>24 Hours</strong>, or <strong>48 Hours</strong>).</p>
+  <p><strong>What happens inside:</strong> Inserts the item into <code>cooling_queue</code> with a future <code>unlock_at</code> timestamp and <code>status = 'waiting'</code>. A live JavaScript countdown timer ticks every second. Both action buttons stay disabled until the timer hits <code>0:00</code> (and the PHP backend also verifies <code>strtotime($unlock_at) &le; time()</code> so timers cannot be bypassed via browser DevTools):</p>
+  <ul>
+    <li><strong>Buy &amp; Log:</strong> Inserts the item into <code>transactions</code> and marks queue status as <code>purchased</code>.</li>
+    <li><strong>Resist &amp; Save:</strong> Marks status as <code>resisted</code> and deposits the saved money directly into your chosen savings goal!</li>
+  </ul>
+  <div class="grid-2">
+    <div class="can-box"><div class="box-title-can">&#10004; What CAN Be Done</div><ul><li>Quarantine impulse wants for 1 min / 24h / 48h.</li><li>Convert resisted impulses directly into savings goal progress.</li></ul></div>
+    <div class="cannot-box"><div class="box-title-cannot">&#10008; What CANNOT Be Done</div><ul><li>Cannot click Buy or Resist before the cooldown expires (blocked both in JS UI and PHP server time check).</li><li>Cannot act twice on an already resolved item.</li></ul></div>
+  </div>
+</div>
+
+<!-- SECTION 5: ANALYTICS, SIMULATOR, REPORTS, PROFILE -->
+<div class="page-break"></div>
+<h1 class="sec-title">5. Analytics, Simulator, Reports &amp; Profile Settings</h1>
+
+<div class="module-card">
+  <div class="module-head">
+    <span class="module-name">10. Visual Analytics &amp; Insights</span>
+    <span class="module-file">analytics.php</span>
+  </div>
+  <p><strong>What you see:</strong> All-Time Savings Rate (%), Top Expense Category, Cumulative Net Savings, a <strong>6-Month Income vs. Expenses Bar Chart</strong>, an <strong>Expense Category Donut Chart</strong>, and automated behavioral tips based on your savings rate.</p>
+  <div class="grid-2">
+    <div class="can-box"><div class="box-title-can">&#10004; What CAN Be Done</div><ul><li>Analyze 6-month cash flow trends and category proportions visually.</li></ul></div>
+    <div class="cannot-box"><div class="box-title-cannot">&#10008; What CANNOT Be Done</div><ul><li>Read-only analytics page; cannot modify data from here.</li></ul></div>
+  </div>
+</div>
+
+<div class="module-card">
+  <div class="module-head">
+    <span class="module-name">11. "What-If?" Scenario Simulator</span>
+    <span class="module-file">simulator.php</span>
+  </div>
+  <p><strong>What you enter:</strong> Interactive sliders/inputs for Expense Reduction, Income Increase, and Projection Horizon (1 to 24 months), pre-loaded with your real baseline totals.</p>
+  <p><strong>What happens inside:</strong> Pure client-side JavaScript computes your projected balance and updates a Chart.js trajectory line graph in real time.</p>
+  <div class="grid-2">
+    <div class="can-box"><div class="box-title-can">&#10004; What CAN Be Done</div><ul><li>Test unlimited "what if I cut dining by $100?" scenarios safely.</li></ul></div>
+    <div class="cannot-box"><div class="box-title-cannot">&#10008; What CANNOT Be Done</div><ul><li><strong>Strict Zero-Mutation Sandbox:</strong> Executes ZERO <code>INSERT</code>, <code>UPDATE</code>, or <code>DELETE</code> SQL queries. Never alters real finances.</li></ul></div>
+  </div>
+</div>
+
+<div class="module-card">
+  <div class="module-head">
+    <span class="module-name">12. Financial Reports &amp; Hardened CSV Export</span>
+    <span class="module-file">reports.php | export_csv.php</span>
+  </div>
+  <p><strong>What you enter:</strong> Start Date and End Date (defaults to 1st of current month through today; auto-swaps if inverted).</p>
+  <p><strong>What happens inside:</strong> <code>reports.php</code> displays period Income, Expenses, Net, and matching transactions. Clicking <strong>Download CSV</strong> submits the dates to <code>export_csv.php</code>, which streams a UTF-8 BOM CSV download via <code>fputcsv()</code>. Before writing each cell, it checks if the first character is <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code> and prepends a single quote (<code>'</code>) to neutralize Excel/Sheets <strong>CSV Formula Injection</strong>.</p>
+  <div class="grid-2">
+    <div class="can-box"><div class="box-title-can">&#10004; What CAN Be Done</div><ul><li>Filter transactions by any date range and download a clean Excel-ready CSV file.</li></ul></div>
+    <div class="cannot-box"><div class="box-title-cannot">&#10008; What CANNOT Be Done</div><ul><li>Cannot inject executable spreadsheet formulas (e.g., <code>=cmd|...</code>) into exported CSVs.</li><li>Cannot export another user's records.</li></ul></div>
+  </div>
+</div>
+
+<div class="module-card">
+  <div class="module-head">
+    <span class="module-name">13. Profile, Multi-Currency &amp; Account Deletion</span>
+    <span class="module-file">profile.php</span>
+  </div>
+  <p><strong>What you do:</strong>
+    1) <strong>Update Profile &amp; Currency:</strong> Change Full Name or Currency Symbol (<code>$</code>, <code>₹</code>, <code>€</code>, <code>£</code>, <code>¥</code>, <code>C$</code>, <code>A$</code>)—immediately updates both DB and <code>$_SESSION['currency_symbol']</code> app-wide without re-logging in.
+    2) <strong>Change Password:</strong> Requires current password (verified with <code>password_verify()</code>), new password (&ge;6 chars), and confirmation.
+    3) <strong>Danger Zone (Delete Account):</strong> Requires current password + JS confirmation; deletes the user row (cascading all transactions, budgets, goals, and cooling items via <code>ON DELETE CASCADE</code>), destroys session, and redirects to <code>register.php?deleted=1</code>.</p>
+  <div class="grid-2">
+    <div class="can-box"><div class="box-title-can">&#10004; What CAN Be Done</div><ul><li>Switch currency symbols globally in one click.</li><li>Update password or permanently delete account.</li></ul></div>
+    <div class="cannot-box"><div class="box-title-cannot">&#10008; What CANNOT Be Done</div><ul><li>Cannot change password or delete account without entering the correct current password.</li></ul></div>
+  </div>
+</div>
+
+<!-- SECTION 6: PROGRAMMING EXPLAINED SIMPLY -->
+<div class="page-break"></div>
+<h1 class="sec-title">6. Easy-to-Explain Programming &amp; Architecture Guide</h1>
+
+<p>If an evaluator asks <em>"How did you program this? How do the files talk to each other?"</em>, here is the simple, clear explanation:</p>
+
+<h2>6.1 Why are there <code>.php</code> files instead of <code>.html</code> files?</h2>
+<p>
+Static <code>.html</code> files can only show fixed text—they cannot talk to a database or remember who is logged in. In FinSight, every page is a <code>.php</code> file that has <strong>two halves</strong>:
+</p>
+<ol>
+  <li><strong>Top Half (PHP):</strong> Runs on the server, checks your login session, runs SQL queries on MySQL/TiDB Cloud, and checks security rules.</li>
+  <li><strong>Bottom Half (HTML + CSS + JS):</strong> Takes those PHP variables (like <code>$total_income</code>) and prints standard HTML to the browser, using <code>header.php</code> (navbar + styles) and <code>footer.php</code> (closing layout).</li>
+</ol>
+
+<h2>6.2 What happens when a user clicks a button? (Request Lifecycle)</h2>
+<div class="diagram">
+[Browser] --(HTTP GET/POST)--> [Vercel api/index.php OR XAMPP Apache]
+                                       |
+                                       v
+[1. session_handler.php]  Loads user session from MySQL `user_sessions` table
+[2. auth.php]             Checks if $_SESSION['user_id'] exists (else -> login.php)
+[3. csrf.php]             On POST: verifies hidden 64-char token with hash_equals()
+[4. db.php]               Connects to MySQL / TiDB Cloud via PDO + TLS/SSL
+[5. Page Logic]           Runs Prepared Statement SQL scoped by WHERE user_id = :user_id
+[6. HTML Output]          Escapes output via htmlspecialchars() -> Sends HTML to Browser
+</div>
+
+<h2>6.3 The 6 Key Programming &amp; Security Techniques Used</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width:22%;">Technique / File</th>
+      <th style="width:30%;">What Code Does It</th>
+      <th style="width:48%;">How to Explain It Simply in Your Presentation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>PDO Prepared Statements</strong><br>(<code>db.php</code> + all queries)</td>
+      <td><code>$pdo-&gt;prepare("... :user_id")</code><br><code>$stmt-&gt;execute([...])</code></td>
+      <td>Separates SQL commands from user input so hackers cannot inject SQL code (stops <strong>SQL Injection</strong>).</td>
+    </tr>
+    <tr>
+      <td><strong>BCRYPT Password Hashing</strong><br>(<code>register.php</code>, <code>login.php</code>)</td>
+      <td><code>password_hash(..., PASSWORD_DEFAULT)</code><br><code>password_verify($pwd, $hash)</code></td>
+      <td>Converts passwords into irreversible salted hashes. Even if someone sees the database, they cannot read user passwords.</td>
+    </tr>
+    <tr>
+      <td><strong>CSRF Protection</strong><br>(<code>csrf.php</code>)</td>
+      <td><code>bin2hex(random_bytes(32))</code><br><code>hash_equals($sess, $post)</code></td>
+      <td>Every form carries a secret random token tied to the user's session so malicious third-party websites cannot submit forms on your behalf.</td>
+    </tr>
+    <tr>
+      <td><strong>XSS Output Escaping</strong><br>(All HTML views)</td>
+      <td><code>htmlspecialchars($val, ENT_QUOTES, 'UTF-8')</code></td>
+      <td>Turns characters like <code>&lt;script&gt;</code> into harmless text so user-typed descriptions can never run JavaScript in someone else's browser.</td>
+    </tr>
+    <tr>
+      <td><strong>IDOR Row Isolation</strong><br>(All SQL queries)</td>
+      <td><code>WHERE id = :id AND user_id = :user_id</code></td>
+      <td>Every query checks the logged-in session's <code>user_id</code>. Even if someone changes a transaction ID in a request, they can never view or delete another user's data.</td>
+    </tr>
+    <tr>
+      <td><strong>Cloud Sessions &amp; SSL</strong><br>(<code>session_handler.php</code>, <code>db.php</code>)</td>
+      <td><code>SessionHandlerInterface</code> + <code>user_sessions</code> table + TLS CA</td>
+      <td>Serverless platforms like Vercel don't keep local disk files between requests, so storing sessions in TiDB Cloud keeps users logged in reliably.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>6.4 How the 7 Database Tables Connect</h2>
+<ul>
+  <li><code>users</code>: Central user table (auth credentials, currency, <code>daily_spend_limit</code>, <code>strict_daily_lock</code>, <code>discipline_goal_id</code>).</li>
+  <li><code>categories</code>: Income &amp; expense categories (<code>user_id IS NULL</code> for 13 global defaults).</li>
+  <li><code>transactions</code>: Every income/expense entry (linked to <code>users.id</code> and <code>categories.id</code>).</li>
+  <li><code>budgets</code>: Monthly spending limits per user + category + month (<code>YYYY-MM</code>).</li>
+  <li><code>savings_goals</code>: Target savings milestones, progress, status, and <code>is_locked</code> (Vault Lock).</li>
+  <li><code>cooling_queue</code>: Impulse items waiting for cooldown expiration (<code>waiting</code>, <code>purchased</code>, <code>resisted</code>).</li>
+  <li><code>user_sessions</code>: Stores active PHP login sessions in MySQL/TiDB for cloud persistence.</li>
+</ul>
+
+<!-- SECTION 7: QUICK PRESENTATION Q&A -->
+<h1 class="sec-title">7. Quick-Fire Questions Evaluators Might Ask</h1>
+
+<div class="qa-card">
+  <div class="qa-q">Q1: What makes FinSight different from a normal expense tracker?</div>
+  <div class="qa-a">Normal trackers only show you what you overspent <em>after</em> the money is gone. FinSight adds <strong>proactive behavioral guardrails</strong>—a Strict Daily Spend Limit, a password-locked Savings Discipline Freeze, and an Impulse-Buy Cooling-Off Queue that lets you redirect resisted urges directly into your savings goals.</div>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q">Q2: Does the What-If Simulator change my real account balance?</div>
+  <div class="qa-a">No. <code>simulator.php</code> is strictly read-only—it runs a single <code>SELECT</code> query to load your baseline totals and performs all calculations in client-side JavaScript. It executes zero <code>INSERT</code>, <code>UPDATE</code>, or <code>DELETE</code> queries.</div>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q">Q3: Can a user bypass the Cooling-Off Queue timer by editing the HTML button in Inspect Element?</div>
+  <div class="qa-a">No. Even if someone removes the <code>disabled</code> attribute in browser DevTools and submits the form early, <code>guardrails.php</code> checks <code>strtotime($q_item['unlock_at']) &gt; time()</code> on the PHP server and blocks the request.</div>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q">Q4: How did you deploy a PHP + MySQL app on Vercel when Vercel is normally for frontend/Node.js?</div>
+  <div class="qa-a">We configured <code>vercel.json</code> with the <code>vercel-php@0.9.0</code> runtime and a front-controller router at <code>api/index.php</code>, replaced disk-based PHP sessions with a MySQL-backed <code>DatabaseSessionHandler</code> (<code>user_sessions</code> table), and connected <code>db.php</code> to <strong>TiDB Cloud Serverless</strong> over TLS/SSL using environment variables—while keeping local XAMPP defaults intact.</div>
+</div>
+
+</body>
+</html>

@@ -281,46 +281,60 @@ require_once 'header.php';
 <?php endif; ?>
 
 <!-- Behavioral Guardrail Compact Widgets -->
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+<?php
+    $ring_radius = 32;
+    $ring_circ = round(2 * M_PI * $ring_radius, 2);
+    $ring_offset = round($ring_circ * (1 - ($health_score / 100)), 2);
+?>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.35rem; margin-bottom: 1.75rem;">
     <!-- Widget 1: FinSight Health Score -->
-    <div class="card" style="background: linear-gradient(135deg, rgba(21, 28, 44, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%); border-left: 4px solid <?= $score_color ?>;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+    <div class="card" style="border-left: 4px solid <?= $score_color ?>;">
+        <div class="card-head-row">
             <span class="card-title" style="margin-bottom: 0;">FinSight Health Score</span>
-            <span class="badge" style="background-color: rgba(255, 255, 255, 0.05); color: <?= $score_color ?>; font-weight: 700;">
+            <span class="badge" style="background-color: rgba(255, 255, 255, 0.06); color: <?= $score_color ?>; border: 1px solid rgba(255,255,255,0.1);">
                 <?= $score_label ?>
             </span>
         </div>
-        <div style="display: flex; align-items: baseline; gap: 0.75rem;">
-            <span style="font-size: 2.25rem; font-weight: 800; color: #ffffff; letter-spacing: -0.02em;">
-                <?= $health_score ?>
-            </span>
-            <span style="color: var(--text-muted); font-size: 1rem;">/ 100</span>
-        </div>
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; font-size: 0.85rem;">
-            <span style="color: var(--text-secondary);">🔥 Under-Limit Streak:</span>
-            <span style="font-weight: 700; color: var(--income);"><?= $streak ?> day<?= $streak === 1 ? '' : 's' ?></span>
+        <div class="health-gauge-row">
+            <div class="health-ring">
+                <svg viewBox="0 0 78 78">
+                    <circle cx="39" cy="39" r="<?= $ring_radius ?>" fill="none" stroke="rgba(148,163,184,0.15)" stroke-width="7"></circle>
+                    <circle cx="39" cy="39" r="<?= $ring_radius ?>" fill="none" stroke="<?= $score_color ?>" stroke-width="7" stroke-linecap="round"
+                            stroke-dasharray="<?= $ring_circ ?>" stroke-dashoffset="<?= $ring_offset ?>"></circle>
+                </svg>
+                <div class="health-ring-val"><?= $health_score ?></div>
+            </div>
+            <div style="flex: 1;">
+                <div style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 0.4rem;">
+                    Composite score from savings rate, budget compliance &amp; 7-day discipline.
+                </div>
+                <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: var(--income-bg); border: 1px solid var(--income-border); padding: 0.25rem 0.65rem; border-radius: 9999px; font-size: 0.8rem;">
+                    <span>🔥 Streak:</span>
+                    <strong style="color: var(--income);"><?= $streak ?> day<?= $streak === 1 ? '' : 's' ?></strong>
+                </div>
+            </div>
         </div>
     </div>
 
     <!-- Widget 2: Safe-to-Spend Today -->
-    <div class="card" style="background: linear-gradient(135deg, rgba(21, 28, 44, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%); border-left: 4px solid <?= ($safe_to_spend !== null && $safe_to_spend < 0) ? 'var(--expense)' : 'var(--income)' ?>;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+    <div class="card" style="border-left: 4px solid <?= ($safe_to_spend !== null && $safe_to_spend < 0) ? 'var(--expense)' : 'var(--income)' ?>;">
+        <div class="card-head-row">
             <span class="card-title" style="margin-bottom: 0;">Safe-to-Spend Today</span>
-            <a href="guardrails.php" style="font-size: 0.8rem; font-weight: 600;">Configure &rarr;</a>
+            <a href="guardrails.php" style="font-size: 0.82rem; font-weight: 600;">Configure &rarr;</a>
         </div>
-        <div style="font-size: 2.25rem; font-weight: 800; letter-spacing: -0.02em; color: <?= ($safe_to_spend !== null && $safe_to_spend < 0) ? 'var(--expense)' : 'var(--income)' ?>;">
+        <div style="font-size: 2.2rem; font-weight: 800; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; color: <?= ($safe_to_spend !== null && $safe_to_spend < 0) ? 'var(--expense)' : 'var(--income)' ?>;">
             <?php if ($safe_to_spend !== null): ?>
                 <?= $safe_to_spend >= 0 ? '+' : '-' ?><?= htmlspecialchars($currency_symbol) ?><?= number_format(abs($safe_to_spend), 2) ?>
             <?php else: ?>
-                <span style="font-size: 1.5rem; color: var(--text-muted);">No Limit Set</span>
+                <span style="font-size: 1.45rem; color: var(--text-muted);">No Daily Limit Set</span>
             <?php endif; ?>
         </div>
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; font-size: 0.85rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.85rem; padding-top: 0.65rem; border-top: 1px solid var(--border); font-size: 0.85rem;">
             <span style="color: var(--text-secondary);">Spent Today:</span>
-            <span style="font-weight: 700; color: #ffffff;">
+            <span style="font-weight: 700; color: #ffffff; font-variant-numeric: tabular-nums;">
                 <?= htmlspecialchars($currency_symbol) ?><?= number_format($today_spent_d, 2) ?>
                 <?php if ($daily_limit_d !== null): ?>
-                    (Limit: <?= htmlspecialchars($currency_symbol) ?><?= number_format($daily_limit_d, 2) ?>)
+                    <span style="color: var(--text-muted); font-weight: 500;">/ <?= htmlspecialchars($currency_symbol) ?><?= number_format($daily_limit_d, 2) ?></span>
                 <?php endif; ?>
             </span>
         </div>
@@ -330,27 +344,42 @@ require_once 'header.php';
 <!-- Financial Summary Cards -->
 <div class="metrics-grid">
     <div class="card">
-        <div class="card-title">Total Income</div>
+        <div class="card-head-row">
+            <div class="card-title" style="margin-bottom: 0;">Total Income</div>
+            <div class="metric-icon income">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+            </div>
+        </div>
         <div class="card-value income">
             +<?= htmlspecialchars($currency_symbol) ?><?= number_format($total_income, 2) ?>
         </div>
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">All-time recorded earnings</p>
+        <p style="font-size: 0.84rem; color: var(--text-muted); margin-top: 0.45rem;">All-time recorded earnings</p>
     </div>
 
     <div class="card">
-        <div class="card-title">Total Expenses</div>
+        <div class="card-head-row">
+            <div class="card-title" style="margin-bottom: 0;">Total Expenses</div>
+            <div class="metric-icon expense">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg>
+            </div>
+        </div>
         <div class="card-value expense">
             -<?= htmlspecialchars($currency_symbol) ?><?= number_format($total_expense, 2) ?>
         </div>
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">All-time recorded spending</p>
+        <p style="font-size: 0.84rem; color: var(--text-muted); margin-top: 0.45rem;">All-time recorded spending</p>
     </div>
 
     <div class="card">
-        <div class="card-title">Net Available Balance</div>
+        <div class="card-head-row">
+            <div class="card-title" style="margin-bottom: 0;">Net Available Balance</div>
+            <div class="metric-icon primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg>
+            </div>
+        </div>
         <div class="card-value <?= $net_balance >= 0 ? 'income' : 'expense' ?>">
             <?= $net_balance >= 0 ? '+' : '-' ?><?= htmlspecialchars($currency_symbol) ?><?= number_format(abs($net_balance), 2) ?>
         </div>
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">
+        <p style="font-size: 0.84rem; color: var(--text-muted); margin-top: 0.45rem;">
             <?= $net_balance >= 0 ? 'Healthy cash flow surplus' : 'Current cash flow deficit' ?>
         </p>
     </div>
@@ -494,29 +523,32 @@ document.addEventListener('DOMContentLoaded', function() {
     const currency = <?= json_encode($currency_symbol) ?>;
 
     new Chart(ctx, {
-        type: 'pie',
+        type: 'doughnut',
         data: {
             labels: dataLabels,
             datasets: [{
                 data: dataValues,
                 backgroundColor: dataColors,
-                borderWidth: 2,
-                borderColor: '#ffffff',
-                hoverOffset: 6
+                borderWidth: 3,
+                borderColor: '#111827',
+                hoverOffset: 8
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            cutout: '64%',
             plugins: {
                 legend: {
                     position: 'bottom',
                     labels: {
+                        color: '#cbd5e1',
                         boxWidth: 12,
-                        padding: 12,
+                        padding: 14,
                         font: {
-                            family: "'Inter', sans-serif",
-                            size: 11
+                            family: "'Plus Jakarta Sans', 'Inter', sans-serif",
+                            size: 12,
+                            weight: '600'
                         }
                     }
                 },
