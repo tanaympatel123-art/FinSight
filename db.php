@@ -24,8 +24,16 @@ if (strtolower((string)$db_ssl) === 'true' || $db_ssl === '1') {
     if (defined('PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT')) {
         $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
     }
-    if (!empty($ssl_ca) && defined('PDO::MYSQL_ATTR_SSL_CA') && file_exists($ssl_ca)) {
-        $options[PDO::MYSQL_ATTR_SSL_CA] = $ssl_ca;
+    if (defined('PDO::MYSQL_ATTR_SSL_CA')) {
+        if (!empty($ssl_ca) && file_exists($ssl_ca)) {
+            $options[PDO::MYSQL_ATTR_SSL_CA] = $ssl_ca;
+        } elseif (file_exists('/etc/ssl/certs/ca-certificates.crt')) {
+            $options[PDO::MYSQL_ATTR_SSL_CA] = '/etc/ssl/certs/ca-certificates.crt';
+        } elseif (file_exists('/etc/pki/tls/certs/ca-bundle.crt')) {
+            $options[PDO::MYSQL_ATTR_SSL_CA] = '/etc/pki/tls/certs/ca-bundle.crt';
+        } else {
+            $options[PDO::MYSQL_ATTR_SSL_CA] = true;
+        }
     }
 }
 
